@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knix Company | Creative Graphic Design Studio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #28a745;
+      --green-dark: #218838;
+      --green-light: #34ce57;
+      --black: #1a1e2a;
+      --black-light: #292f3a;
+      --gray-light: #f7f7f8;
+      --gray: #6c757d;
+      --gray-dark: #495057;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s ease;
+      --gd-green: linear-gradient(135deg, #28a745, #1e7e34);
+    }
+
+    body {
+      font-family: 'Poppins', 'Montserrat', system-ui, -apple-system, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* =================== HEADER STYLES =================== */
+    header {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 70px;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 100;
+    }
+
+    header img {
+      height: 55px;
+      transition: var(--transition);
+    }
+
+    header img:hover {
+      transform: scale(1.05);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--black);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .axe-btn {
+      background: var(--gd-green);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .axe-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      transition: var(--transition);
+    }
+
+    .hamburger::before {
+      top: -7px;
+    }
+
+    .hamburger::after {
+      top: 7px;
+    }
+
+    header.nav-open .hamburger {
+      background: transparent;
+    }
+
+    header.nav-open .hamburger::before {
+      transform: rotate(45deg);
+      top: 0;
+    }
+
+    header.nav-open .hamburger::after {
+      transform: rotate(-45deg);
+      top: 0;
+    }
+
+    /* =================== HERO SECTION - WHITE BACKGROUND =================== */
+    .hero {
+      min-height: 100vh;
+      background: var(--white);
+      position: relative;
+    }
+
+    .hero-text {
+      height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 70px;
+      max-width: 60%;
+    }
+
+    .hero-text span {
+      font-size: 3rem;
+      color: var(--gray);
+      margin-bottom: -0.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: 6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.1;
+      margin: 0.5rem 0;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: var(--gray);
+      max-width: 550px;
+      margin: 1rem 0;
+    }
+
+    .btn-start-project {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--gd-green);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: var(--transition);
+      margin-top: 1rem;
+      width: fit-content;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .btn-start-project:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+    }
+
+    /* =================== MODAL STYLES =================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalSlideIn 0.3s ease;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #e0e0e0;
+      background: var(--gd-green);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-header h2 {
+      color: var(--white);
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .close-modal {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+      line-height: 1;
+    }
+
+    .close-modal:hover {
+      transform: scale(1.1);
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    /* =================== FORM STYLES =================== */
+    .project-form {
+      width: 100%;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gd-green);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* =================== RESPONSIVE STYLES =================== */
+    @media (max-width: 992px) {
+      .hero-text span {
+        font-size: 2.5rem;
+      }
+      .hero-text h1 {
+        font-size: 4rem;
+      }
+      .hero-text p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0 20px;
+        height: 70px;
+      }
+
+      header img {
+        height: 45px;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        gap: 0;
+      }
+
+      header.nav-open nav {
+        display: flex;
+      }
+
+      nav a {
+        padding: 1rem;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+      }
+
+      nav a::after {
+        display: none;
+      }
+
+      .hero-text {
+        padding-left: 20px;
+        max-width: 90%;
+        height: calc(100vh - 70px);
+      }
+
+      .hero-text span {
+        font-size: 2rem;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .hero-text p {
+        font-size: 0.9rem;
+      }
+
+      .btn-start-project {
+        padding: 0.8rem 1.8rem;
+        font-size: 0.9rem;
+      }
+
+      .modal-content {
+        width: 95%;
+        max-height: 85vh;
+      }
+
+      .modal-header {
+        padding: 1rem;
+      }
+
+      .modal-header h2 {
+        font-size: 1.2rem;
+      }
+
+      .modal-body {
+        padding: 1.5rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text span {
+        font-size: 1.5rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-text p {
+        font-size: 0.85rem;
+      }
+
+      .btn-start-project {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.85rem;
+      }
+
+      .modal-body {
+        padding: 1rem;
+      }
+
+      .form-group label {
+        font-size: 0.85rem;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+      }
+
+      .submit-btn {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-text span {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero" id="home">
+    <header>
+      <img src="images/knix.png" alt="Knix Company Logo">
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.php" class="axe-btn"><i class="fas fa-axe"></i> AXE</a>
+      </nav>
+    </header>
+    <div class="hero-text">
+      <span>Design Like You</span>
+      <h1>Mean It.</h1>
+      <p>Creative, Bold, and Impactful Graphic Design. We transform your vision into stunning visual experiences that captivate and inspire your audience.</p>
+      <button class="btn-start-project" id="openProjectModal">Start Your Project</button>
+    </div>
+  </section>
+
+  <!-- Modal Popup Form -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Start Your Project</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Tell us about your vision and we'll bring it to life</p>
+        <form class="project-form" id="projectForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullname">Full Name *</label>
+              <input type="text" id="fullname" name="fullname" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="company">Company/Brand Name</label>
+              <input type="text" id="company" name="company">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="logo">Logo Design</option>
+              <option value="branding">Brand Identity</option>
+              <option value="poster">Posters & Flyers</option>
+              <option value="social">Social Media Graphics</option>
+              <option value="business">Business Cards</option>
+              <option value="banner">Banners & Billboards</option>
+              <option value="digital">Digital Creatives</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Estimated Budget (UGX)</label>
+            <input type="text" id="budget" name="budget" placeholder="e.g., 500,000 - 2,000,000">
+          </div>
+          <div class="form-group">
+            <label for="deadline">Project Deadline</label>
+            <input type="date" id="deadline" name="deadline">
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details *</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your project, vision, style preferences, and any specific requirements..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Project Request</button>
+          <p class="form-note">* Required fields. We'll get back to you within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const header = document.querySelector('header');
+      const btn = document.querySelector('.nav-toggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isOpen = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Modal functionality
+      const modal = document.getElementById('projectModal');
+      const openBtn = document.getElementById('openProjectModal');
+      const closeBtn = document.querySelector('.close-modal');
+
+      if (openBtn) {
+        openBtn.addEventListener('click', function() {
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        });
+      }
+
+      // Close modal when clicking outside
+      window.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Form submission handler
+      const projectForm = document.getElementById('projectForm');
+      if (projectForm) {
+        projectForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const formData = new FormData(projectForm);
+          fetch('submit_form.php', {
+            method: 'POST',
+            body: formData
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.status === 'success') {
+              alert(data.message);
+              projectForm.reset();
+              modal.style.display = 'none';
+              document.body.style.overflow = 'auto';
+            } else {
+              alert(data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

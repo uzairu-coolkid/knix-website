@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knix Company | Portfolio - Our Creative Works</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #28a745;
+      --green-dark: #218838;
+      --green-light: #34ce57;
+      --black: #1a1e2a;
+      --black-light: #292f3a;
+      --gray-light: #f7f7f8;
+      --gray: #6c757d;
+      --gray-dark: #495057;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s ease;
+      --gd-green: linear-gradient(135deg, #28a745, #1e7e34);
+    }
+
+    body {
+      font-family: 'Poppins', 'Montserrat', system-ui, -apple-system, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* =================== HEADER STYLES =================== */
+    header {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 70px;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header img {
+      height: 55px;
+      transition: var(--transition);
+    }
+
+    header img:hover {
+      transform: scale(1.05);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--black);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--green);
+    }
+
+    .axe-btn {
+      background: var(--gd-green);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .axe-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      transition: var(--transition);
+    }
+
+    .hamburger::before {
+      top: -7px;
+    }
+
+    .hamburger::after {
+      top: 7px;
+    }
+
+    header.nav-open .hamburger {
+      background: transparent;
+    }
+
+    header.nav-open .hamburger::before {
+      transform: rotate(45deg);
+      top: 0;
+    }
+
+    header.nav-open .hamburger::after {
+      transform: rotate(-45deg);
+      top: 0;
+    }
+
+    /* =================== PORTFOLIO HERO =================== */
+    .portfolio-hero {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      padding: 80px 0 60px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .portfolio-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .portfolio-hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =================== FILTER BUTTONS =================== */
+    .filter-section {
+      padding: 40px 0 20px;
+      background: var(--gray-light);
+    }
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.8rem 1.8rem;
+      background: var(--white);
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--gd-green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    /* =================== PORTFOLIO GRID =================== */
+    .portfolio-section {
+      padding: 40px 0 80px;
+      background: var(--gray-light);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      animation: fadeInUp 0.5s ease;
+      position: relative;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .portfolio-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-item:hover .portfolio-image img {
+      transform: scale(1.1);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(40, 167, 69, 0.9), rgba(30, 126, 52, 0.9));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .portfolio-overlay h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-overlay p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      transform: translateY(20px);
+      transition: transform 0.3s ease 0.05s;
+    }
+
+    .portfolio-item:hover .portfolio-overlay h3,
+    .portfolio-item:hover .portfolio-overlay p {
+      transform: translateY(0);
+    }
+
+    .portfolio-info {
+      padding: 1.2rem;
+      background: var(--white);
+    }
+
+    .portfolio-info h3 {
+      font-size: 1rem;
+      color: var(--black);
+      margin-bottom: 0.3rem;
+    }
+
+    .portfolio-info p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* =================== STATS SECTION =================== */
+    .stats-section {
+      padding: 60px 0;
+      background: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-card {
+      padding: 2rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--gray-dark);
+      font-weight: 500;
+    }
+
+    /* =================== CTA SECTION =================== */
+    .cta-section {
+      padding: 80px 0;
+      background: var(--gd-green);
+      text-align: center;
+      color: var(--white);
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--white);
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* =================== MODAL STYLES =================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e0e0e0;
+      background: var(--gd-green);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-header h2 {
+      color: var(--white);
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .close-modal {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      transform: scale(1.1);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    /* =================== FORM STYLES =================== */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--gd-green);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* =================== RESPONSIVE =================== */
+    @media (max-width: 768px) {
+      header {
+        padding: 0 20px;
+        height: 70px;
+      }
+
+      header img {
+        height: 45px;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        gap: 0;
+      }
+
+      header.nav-open nav {
+        display: flex;
+      }
+
+      nav a {
+        padding: 1rem;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+      }
+
+      nav a::after {
+        display: none;
+      }
+
+      .portfolio-hero h1 {
+        font-size: 2rem;
+      }
+
+      .portfolio-hero p {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .filter-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.8rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-buttons {
+        gap: 0.5rem;
+      }
+
+      .filter-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="images/knix.png" alt="Knix Company Logo">
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.php" class="axe-btn"><i class="fas fa-axe"></i> AXE</a>
+      </nav>
+  </header>
+
+  <main>
+    <!-- Portfolio Hero Section -->
+    <section class="portfolio-hero">
+      <div class="container">
+        <h1>Our Creative Portfolio</h1>
+        <p>Explore our collection of stunning designs that have helped brands stand out and tell their unique stories</p>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+      <div class="container">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="logo">Logo Design</button>
+          <button class="filter-btn" data-filter="poster">Posters</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-section">
+      <div class="container">
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Logo Design Items -->
+          <div class="portfolio-item" data-category="logo">
+            <div class="portfolio-image">
+              <img src="images/YOWERI M7.jpg" alt="Logo Design 1">
+              <div class="portfolio-overlay">
+                <h3>Yoweri M7 Logo</h3>
+                <p>Political Brand Identity</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Yoweri M7 Logo</h3>
+              <p>Logo Design | Brand Identity</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="logo">
+            <div class="portfolio-image">
+              <img src="images/HAM LOGO 1-01.png" alt="HAM Logo">
+              <div class="portfolio-overlay">
+                <h3>HAM Logo</h3>
+                <p>Modern Minimalist Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>HAM Logo</h3>
+              <p>Logo Design | Minimalist</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="logo">
+            <div class="portfolio-image">
+              <img src="images/logo wor.jpeg" alt="Logo Work">
+              <div class="portfolio-overlay">
+                <h3>Corporate Logo</h3>
+                <p>Professional Brand Mark</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Corporate Logo</h3>
+              <p>Logo Design | Corporate</p>
+            </div>
+          </div>
+
+          <!-- Poster Designs -->
+          <div class="portfolio-item" data-category="poster">
+            <div class="portfolio-image">
+              <img src="images/yoweri.jpg" alt="Campaign Poster">
+              <div class="portfolio-overlay">
+                <h3>Campaign Poster</h3>
+                <p>Political Campaign Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Campaign Poster</h3>
+              <p>Poster Design | Campaign</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="poster">
+            <div class="portfolio-image">
+              <img src="images/naha poster.jpg" alt="NAHA Poster">
+              <div class="portfolio-overlay">
+                <h3>NAHA Poster</h3>
+                <p>Event Promotion Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>NAHA Poster</h3>
+              <p>Poster Design | Event</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="poster">
+            <div class="portfolio-image">
+              <img src="images/weekend.jpeg" alt="Weekend Vibes">
+              <div class="portfolio-overlay">
+                <h3>Weekend Vibes</h3>
+                <p>Social Media Poster</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Weekend Vibes</h3>
+              <p>Poster Design | Social Media</p>
+            </div>
+          </div>
+
+          <!-- Branding Projects -->
+          <div class="portfolio-item" data-category="branding">
+            <div class="portfolio-image">
+              <img src="images/ENG RONALD.jpg" alt="Eng Ronald Branding">
+              <div class="portfolio-overlay">
+                <h3>Eng Ronald</h3>
+                <p>Personal Brand Identity</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Eng Ronald</h3>
+              <p>Branding | Personal Identity</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="branding">
+            <div class="portfolio-image">
+              <img src="images/BALIMWEZO.jpg" alt="Balimwezo Branding">
+              <div class="portfolio-overlay">
+                <h3>Balimwezo</h3>
+                <p>Political Brand Identity</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Balimwezo</h3>
+              <p>Branding | Political Campaign</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="branding">
+            <div class="portfolio-image">
+              <img src="images/Beauty by isimbi-02.jpg" alt="Beauty by Isimbi">
+              <div class="portfolio-overlay">
+                <h3>Beauty by Isimbi</h3>
+                <p>Beauty Brand Identity</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Beauty by Isimbi</h3>
+              <p>Branding | Beauty Industry</p>
+            </div>
+          </div>
+
+          <!-- Digital Designs -->
+          <div class="portfolio-item" data-category="digital">
+            <div class="portfolio-image">
+              <img src="images/saipali OPEN.jpg" alt="Saipali Open">
+              <div class="portfolio-overlay">
+                <h3>Saipali Open</h3>
+                <p>Digital Event Flyer</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Saipali Open</h3>
+              <p>Digital Design | Event</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="digital">
+            <div class="portfolio-image">
+              <img src="images/saipali 20266.jpg" alt="Saipali 2026">
+              <div class="portfolio-overlay">
+                <h3>Saipali 2026</h3>
+                <p>Digital Campaign Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Saipali 2026</h3>
+              <p>Digital Design | Campaign</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="digital">
+            <div class="portfolio-image">
+              <img src="images/we got.jpeg" alt="We Got This">
+              <div class="portfolio-overlay">
+                <h3>We Got This</h3>
+                <p>Motivational Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>We Got This</h3>
+              <p>Digital Design | Typography</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="digital">
+            <div class="portfolio-image">
+              <img src="images/jewel.jpeg" alt="Jewel Design">
+              <div class="portfolio-overlay">
+                <h3>Jewel Collection</h3>
+                <p>Luxury Brand Design</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Jewel Collection</h3>
+              <p>Digital Design | Luxury</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="digital">
+            <div class="portfolio-image">
+              <img src="images/ture.jpg" alt="True Design">
+              <div class="portfolio-overlay">
+                <h3>True Identity</h3>
+                <p>Authentic Brand Story</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>True Identity</h3>
+              <p>Digital Design | Branding</p>
+            </div>
+          </div>
+
+          <div class="portfolio-item" data-category="poster">
+            <div class="portfolio-image">
+              <img src="images/biil.jpg" alt="Bill Design">
+              <div class="portfolio-overlay">
+                <h3>Bill Campaign</h3>
+                <p>Promotional Billboard</p>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Bill Campaign</h3>
+              <p>Poster Design | Billboard</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">80+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Create Something Amazing?</h2>
+        <p>Let's bring your vision to life with stunning designs that make an impact</p>
+        <a href="contact.html" class="cta-btn">Start Your Project</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Start Your Project</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form class="project-form" id="projectForm">
+          <div class="form-group">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="logo">Logo Design</option>
+              <option value="branding">Brand Identity</option>
+              <option value="poster">Posters & Flyers</option>
+              <option value="social">Social Media Graphics</option>
+              <option value="business">Business Cards</option>
+              <option value="banner">Banners & Billboards</option>
+              <option value="digital">Digital Creatives</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details *</label>
+            <textarea id="message" name="message" rows="3" placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Request</button>
+          <p class="form-note">* Required fields. We'll get back to you within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    (function () {
+      const header = document.querySelector('header');
+      const btn = document.querySelector('.nav-toggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isOpen = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Portfolio filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+
+          const filterValue = button.getAttribute('data-filter');
+
+          // Filter items
+          portfolioItems.forEach(item => {
+            if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+              item.style.display = 'block';
+              setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+              }, 10);
+            } else {
+              item.style.opacity = '0';
+              item.style.transform = 'scale(0.8)';
+              setTimeout(() => {
+                item.style.display = 'none';
+              }, 300);
+            }
+          });
+        });
+      });
+
+      // Modal functionality
+      const modal = document.getElementById('projectModal');
+      const ctaBtn = document.querySelector('.cta-btn');
+      const closeModal = document.querySelector('.close-modal');
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+
+      if (closeModal) {
+        closeModal.addEventListener('click', function() {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        });
+      }
+
+      window.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Form submission
+      const projectForm = document.getElementById('projectForm');
+      if (projectForm) {
+        projectForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const formData = new FormData(projectForm);
+          fetch('submit_form.php', {
+            method: 'POST',
+            body: formData
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.status === 'success') {
+              alert(data.message);
+              projectForm.reset();
+              modal.style.display = 'none';
+              document.body.style.overflow = 'auto';
+            } else {
+              alert(data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
